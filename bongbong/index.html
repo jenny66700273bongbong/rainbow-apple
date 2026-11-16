@@ -69,7 +69,7 @@ const CONFIG = {
   CONTACT: "ajh7973@naver.com",
   MAX_REC_MS: 10000,
   UPLOAD_TIMEOUT_MS: 30000,
-  AUDIO_PRAISE: "audio/praise.mp3"
+  AUDIO_PRAISE: ""                 // 대표님 칭찬 음성이 준비되면 "audio/praise.mp3" 로 바꾼다. 비어 있으면 소리 없이 화면만 바뀐다.
 };
 /* ===== 콘텐츠 (PLAY별 목표 문장 1개, 2026.11.16 확정) =====
    PLAY 하나에 목표 문장 1개, 영상, 음성을 이 표 한 곳에서 연결한다. 같은 문장을 다른 PLAY에 다시 배정해도 된다.
@@ -127,9 +127,9 @@ const CONSENT_BOX = `<div class="consent">
     <b>이용 목적</b>
     <ul><li>(필수) 아이가 말한 녹음을 저장하고 서비스 운영과 품질 확인에 사용합니다.</li><li>(필수) 보호자 휴대폰 번호는 동의와 삭제 요청의 본인 확인, 서비스 관련 안내에만 사용합니다.</li><li>(선택) 레인보우애플 발화 분석 방법의 연구개발과 검증에 사용합니다. 선택하지 않아도 이용할 수 있습니다.</li></ul>
     <b>보관 기간</b>
-    <ul><li>서비스 종료 시까지 보관합니다. 앱에서 삭제하시면 녹음 파일과 기록을 지우며, 파일은 Google Drive 휴지통을 거쳐 30일 안에 완전히 삭제됩니다. 동의와 삭제를 처리한 이력(가명 ID와 시각만, 휴대폰 번호 제외)은 증빙을 위해 남을 수 있습니다.</li></ul>
+    <ul><li>서비스 종료 시까지 보관합니다. 삭제를 요청하시면 확인 후 녹음 파일과 기록을 지우며, 파일은 Google Drive 휴지통을 거쳐 30일 안에 완전히 삭제됩니다. 동의와 삭제를 처리한 이력(가명 ID와 시각만, 휴대폰 번호 제외)은 증빙을 위해 남을 수 있습니다.</li></ul>
     <b>동의 철회와 삭제</b>
-    <ul><li>앱의 "동의·삭제 관리"에서 아이별로 동의 철회(이후 녹음 저장과 활용 중단), 연구개발 활용 동의 철회, 삭제를 따로 할 수 있어요. 동의를 철회해도 이미 저장된 녹음은 삭제하기 전까지 남습니다. ${esc(CONFIG.CONTACT)} 로도 요청하실 수 있습니다.</li></ul>
+    <ul><li>앱의 "동의 관리"에서 아이별로 동의 철회(이후 녹음 저장과 활용 중단)와 연구개발 활용 동의 철회를 할 수 있어요. 녹음과 기록의 삭제는 ${esc(CONFIG.CONTACT)} 로 요청해 주세요. 동의를 철회해도 이미 저장된 녹음은 삭제하기 전까지 남습니다.</li></ul>
     <b>외부 서비스</b>
     <ul><li>녹음 저장에 Google 서비스(Google Drive, Apps Script)를 사용합니다.</li></ul>
   </div>`;
@@ -138,15 +138,15 @@ const CHK2 = (on)=>`<label class="chk"><input type="checkbox" id="c2" ${on?"chec
 const USE_GUIDE = `<div class="usebox" id="usebox"><b>서비스 이용 안내</b><br>
   · 이용 기간은 <b>보호자 최초 등록일부터 30일</b>이에요. (등록한 날을 1일째로 세요)<br>
   · 기간이 끝나면 <b>새 녹음 저장과 아이 추가</b>가 멈춰요.<br>
-  · 기간이 끝난 뒤에도 로그인, 내 정보 확인, 동의 철회, 삭제는 할 수 있어요.<br>
-  · 기간이 끝나도 저장된 녹음은 자동으로 삭제되지 않아요. 지우려면 '동의·삭제 관리'에서 삭제해 주세요.<br>
+  · 기간이 끝난 뒤에도 로그인, 내 정보 확인, 동의 철회는 할 수 있고, 삭제는 메일로 요청하실 수 있어요.<br>
+  · 기간이 끝나도 저장된 녹음은 자동으로 삭제되지 않아요. 지우려면 ${esc(CONFIG.CONTACT)} 로 삭제를 요청해 주세요.<br>
   · 기간 연장은 ${esc(CONFIG.CONTACT)} 로 문의해 주세요.<br>
   <span style="color:var(--mut)">이 안내는 개인정보 수집·이용 동의와는 별개예요.</span></div>`;
 const useOf = ()=> profile?.use || null;
 const dateKo = iso=>{ const m=String(iso||"").match(/^(\d{4})-(\d{2})-(\d{2})$/); return m? `${m[1]}년 ${+m[2]}월 ${+m[3]}일` : ""; };
 function useLine(){
   const u=useOf(); if(!u) return "";
-  return u.expired? `<div class="banner err"><b>이용 기간이 끝났어요.</b> (${esc(dateKo(u.endDate))}까지) 새 녹음은 저장되지 않아요. 저장된 녹음은 그대로 있고, 로그인과 동의 철회·삭제는 할 수 있어요. 연장은 ${esc(CONFIG.CONTACT)} 로 문의해 주세요.</div>`
+  return u.expired? `<div class="banner err"><b>이용 기간이 끝났어요.</b> (${esc(dateKo(u.endDate))}까지) 새 녹음은 저장되지 않아요. 저장된 녹음은 그대로 있고, 로그인과 동의 철회는 할 수 있고, 삭제는 메일로 요청하실 수 있어요. 연장은 ${esc(CONFIG.CONTACT)} 로 문의해 주세요.</div>`
     : `<div class="usebar">이용 기간 <b>${u.daysLeft}일 남았어요</b> · ${esc(dateKo(u.endDate))}까지</div>`;
 }
 const noServer = ()=> CONFIG.ENDPOINT? "" : `<div class="banner err">저장 서버가 아직 연결되지 않았어요. 지금은 이용할 수 없어요.</div>`;
@@ -307,7 +307,7 @@ function viewPick(notice){
   stopAll(); session=null; cur=null;
   const ks=profile.children;
   app.innerHTML = `
-  <div class="top"><div></div><button class="link" id="mng">동의·삭제 관리</button></div>
+  <div class="top"><div></div><button class="link" id="mng">동의 관리</button></div>
   <h1>누가 말할까요?</h1>
   <p class="sub">${ks.length? "말할 아이를 골라 주세요. 녹음은 고른 아이별로 따로 저장돼요." : "등록된 아이가 없어요. 아이를 추가해 주세요."}</p>
   ${notice? `<div class="banner">${esc(notice)}</div>` : ""}
@@ -395,7 +395,7 @@ function viewHome(){
   stopAll(); session=null;
   const k=curKid(); if(!k){ viewPick(); return; }
   app.innerHTML = `
-  <div class="top"><div></div><button class="link" id="mng">동의·삭제 관리</button></div>
+  <div class="top"><div></div><button class="link" id="mng">동의 관리</button></div>
   <h1>봉봉이와 영어 말하기</h1>
   <div class="who">지금 말하는 아이: <b>${esc(kidLabel(k))}</b> <button class="link" id="swap">바꾸기 · 추가</button></div>
   ${useLine()}
@@ -418,23 +418,23 @@ function viewManage(notice){
   const ks=profile.children;
   app.innerHTML = `
   <div class="top"><button class="link" id="back">← 돌아가기</button><div></div></div>
-  <h2>동의·삭제 관리</h2>
+  <h2>동의 관리</h2>
   <p class="sub">보호자 연락처: <b>${esc(profile.phoneMasked||"-")}</b>${useOf()? `<br>등록일: <b>${esc(dateKo(useOf().registeredDate))}</b> · 이용 종료일: <b>${esc(dateKo(useOf().endDate))}</b>${useOf().expired? " (종료)" : ` (${useOf().daysLeft}일 남음)`}` : ""}</p>
   ${useOf()?.expired? useLine() : ""}
-  <div class="banner"><b>철회와 삭제는 달라요.</b><br>· <b>동의 철회</b>: 앞으로 녹음을 저장하거나 활용하지 않아요. 이미 저장된 녹음은 그대로 남아요.<br>· <b>삭제</b>: 저장된 녹음과 기록을 지워요. 되돌릴 수 없고, PIN을 다시 입력해야 해요.</div>
+  <div class="banner"><b>철회와 삭제는 달라요.</b><br>· <b>동의 철회</b>: 앞으로 녹음을 저장하거나 활용하지 않아요. 이미 저장된 녹음은 그대로 남아요.<br>· <b>삭제</b>: 저장된 녹음과 기록을 지우는 것은 메일로 요청해 주세요. 요청을 확인한 뒤 지워 드려요.</div>
   ${notice? `<div class="banner" style="background:#f0fdf4;border-color:#86efac;color:#166534">${esc(notice)}</div>` : ""}
   ${ks.length? ks.map(k=>`<div class="consent" data-k="${esc(k.childId)}">
     <b>${esc(kidLabel(k))}</b><br><span style="color:var(--mut)">ID ${esc(k.childId)}</span><br>
     상태: <b>${k.status==="active"?"사용 중":"동의 철회됨"}</b> · 연구개발 활용: <b>${k.consentRd?"동의함":"동의하지 않음"}</b>
     ${k.consentRd? `<button class="btn ghost small" data-act="rd" style="margin-top:8px">연구개발 활용 동의 철회</button>` : ""}
     ${k.status==="active"? `<button class="btn ghost small" data-act="wd" style="margin-top:8px">동의 철회 (녹음 저장 중단)</button>` : ""}
-    <button class="btn danger small" data-act="del" style="margin-top:8px">이 아이의 녹음·기록 삭제</button>
+    <a class="btn ghost small" style="display:block;text-align:center;text-decoration:none;margin-top:8px" href="mailto:${esc(CONFIG.CONTACT)}?subject=${encodeURIComponent("봉봉이 녹음·기록 삭제 요청")}&body=${encodeURIComponent("아이 ID: "+k.childId+"\n보호자 휴대폰 번호 끝 4자리: \n\n위 아이의 녹음과 기록의 삭제를 요청합니다.")}">이 아이의 녹음·기록 삭제 요청 (메일)</a>
   </div>`).join("") : `<p class="sub">등록된 아이가 없어요.</p>`}
   <h2 style="margin-top:18px">보호자 계정</h2>
   ${ks.length<MAX_KIDS && !useOf()?.expired? `<button class="btn ghost small" id="add">+ 아이 추가</button><div style="height:8px"></div>` : ""}
   <button class="btn ghost small" id="pinchg">PIN 변경</button><div style="height:8px"></div>
   <button class="btn ghost small" id="logout">로그아웃</button><div style="height:8px"></div>
-  <button class="btn danger small" id="delacc">계정과 모든 아이의 녹음·기록 삭제</button>
+  <p class="sub">계정과 모든 기록의 삭제도 <a href="mailto:${esc(CONFIG.CONTACT)}?subject=${encodeURIComponent("봉봉이 계정 삭제 요청")}&body=${encodeURIComponent("보호자 휴대폰 번호 끝 4자리: \n\n계정과 모든 아이의 녹음·기록의 삭제를 요청합니다.")}">메일로 요청</a>해 주세요.</p>
   <div id="mmsg" class="status"></div>
   <p class="sub">문의: <a href="mailto:${esc(CONFIG.CONTACT)}">${esc(CONFIG.CONTACT)}</a></p>`;
   const msg=msgTo("#mmsg");
@@ -442,20 +442,8 @@ function viewManage(notice){
   $("#logout").addEventListener("click", doLogout);
   $("#pinchg").addEventListener("click", ()=>viewChangePin({}));
   if($("#add")) $("#add").addEventListener("click", ()=>viewAddChild());
-  $("#delacc").addEventListener("click", ()=>viewConfirmPin({
-    title:"계정과 모든 데이터 삭제",
-    desc:`이 보호자 계정과 등록된 아이 ${ks.length}명의 녹음 파일, 기록, 보호자 휴대폰 번호를 모두 삭제해요.\n삭제한 뒤에는 되돌릴 수 없고, 같은 번호로 다시 등록해도 이전 녹음은 연결되지 않아요.`,
-    btn:"모두 삭제", payload:pin=>({action:"delete_account", token:auth.token, pin}),
-    done:()=>{ takes={}; S("bb_takes", takes); clearAuth(); entryNotice="계정과 모든 데이터를 삭제했어요."; viewEntry(); } }));
   document.querySelectorAll("[data-act]").forEach(b=>b.addEventListener("click", async ()=>{
     const id=b.closest("[data-k]").dataset.k, k=ks.find(c=>c.childId===id); if(!k) return; const act=b.dataset.act;
-    if(act==="del"){
-      viewConfirmPin({ title:`${kidLabel(k)} 삭제`,
-        desc:`이 아이의 녹음 파일과 기록을 모두 삭제해요. 되돌릴 수 없어요.\n같은 아이를 다시 쓰려면 '아이 추가'로 새로 등록해야 하고, 이전 녹음은 연결되지 않아요.`,
-        btn:"이 아이 삭제", payload:pin=>({action:"delete_child", token:auth.token, childId:id, pin}),
-        done:r=>{ purgeTakes(id); setProfile(r); viewManage("삭제했어요. 이 아이의 녹음과 기록을 지웠어요."); } });
-      return;
-    }
     const q = act==="wd" ? "동의를 철회할까요? 이후 이 아이의 녹음은 저장되지 않아요. 이미 저장된 녹음은 그대로 남고, 지우려면 '삭제'를 따로 해야 해요." : "연구개발 활용 동의를 철회할까요? 이 아이의 저장된 녹음도 연구개발에 쓰지 않도록 표시돼요. 서비스 이용과 저장은 계속돼요.";
     if(!confirm(q)) return;
     msg("처리하는 중…");
@@ -678,7 +666,7 @@ function viewFinish(){
   <div id="stat" class="status"></div>
   <button class="btn" id="again">같은 놀이 또 하기</button><div style="height:10px"></div>
   <button class="btn ghost" id="home">다른 놀이 고르기</button>`;
-  playRef(CONFIG.AUDIO_PRAISE,(kind)=>{ if(kind==="missing") setStat("칭찬 음성 파일이 아직 없어요(임시). audio/praise.mp3 를 넣어 주세요."); });
+  if(CONFIG.AUDIO_PRAISE){ playRef(CONFIG.AUDIO_PRAISE,(kind)=>{ if(kind==="missing") setStat("칭찬 음성 파일이 아직 없어요."); }); }
   $("#again").addEventListener("click",()=>viewPlay(play)); $("#home").addEventListener("click",viewHome);
 }
 
