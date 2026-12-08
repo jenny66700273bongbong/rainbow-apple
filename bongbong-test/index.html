@@ -1,0 +1,735 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>봉봉이와 영어 말하기</title>
+<style>
+:root{--coral:#E54850;--coral-d:#c93941;--bg:#fff;--bg2:#F6F7F8;--ink:#252A34;--mut:#6b7280;--ok:#16a34a;--err:#dc2626;--line:#e5e7eb}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif}
+body{min-height:100dvh;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+#app{max-width:520px;margin:0 auto;padding:16px}
+h1{font-size:26px;margin:8px 0 4px;color:var(--ink)}
+h2{font-size:20px;margin:0 0 8px}
+.sub{color:var(--mut);font-size:15px;margin:0 0 16px}
+.banner{background:#fff7ed;border:1px solid #fdba74;color:#9a3412;border-radius:12px;padding:10px 12px;font-size:14px;margin:0 0 12px;line-height:1.5}
+.banner.err{background:#fef2f2;border-color:#fca5a5;color:#991b1b}
+.btn{display:block;width:100%;min-height:56px;border:0;border-radius:16px;background:var(--coral);color:#fff;font-size:18px;font-weight:700;padding:12px 16px;cursor:pointer}
+.btn:active{background:var(--coral-d)}
+.btn[disabled]{background:#d1d5db;color:#fff;cursor:not-allowed}
+.btn.ghost{background:var(--bg2);color:var(--ink);border:1px solid var(--line)}
+.btn.small{min-height:44px;font-size:15px;border-radius:12px}
+.row{display:flex;gap:10px;margin:10px 0}.row>*{flex:1}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:var(--bg2);border:2px solid transparent;border-radius:18px;padding:14px;text-align:center;cursor:pointer;min-height:132px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.card:active{border-color:var(--coral)}
+.card .no{font-size:13px;font-weight:800;color:var(--coral);letter-spacing:.5px}
+.card .nm{font-size:16px;font-weight:700;line-height:1.3;word-break:keep-all}
+.card .ic{font-size:36px;line-height:1}.card img{width:56px;height:56px;object-fit:contain}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.tabs{display:flex;gap:8px;margin:0 0 12px}.tab{flex:1;min-height:48px;border-radius:14px;border:2px solid var(--line);background:#fff;color:var(--ink);font-size:16px;font-weight:800;cursor:pointer}.tab[aria-selected=true]{background:var(--coral);border-color:var(--coral);color:#fff}
+.link{background:none;border:0;color:var(--mut);font-size:14px;text-decoration:underline;padding:8px;cursor:pointer}
+.video{background:#1f2937;color:#fff;border-radius:18px;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;margin-bottom:14px}
+.video video{width:100%;height:100%;object-fit:cover}
+.video .ph{text-align:center;padding:12px;font-size:14px;line-height:1.5;color:#d1d5db}
+.dots{display:flex;gap:8px;justify-content:center;margin:6px 0 14px}
+.dot{width:14px;height:14px;border-radius:50%;background:#e5e7eb}
+.dot.now{outline:3px solid var(--coral);outline-offset:1px}.dot.saved{background:var(--ok)}.dot.skip{background:#9ca3af}.dot.fail{background:var(--err)}
+.sent{font-size:34px;font-weight:800;text-align:center;line-height:1.25;margin:10px 0 4px;color:var(--ink);word-break:keep-all}
+.step{font-size:13px;color:var(--coral);font-weight:800;margin:8px 0 4px}
+.status{min-height:24px;text-align:center;font-size:15px;color:var(--mut);margin:6px 0}
+.status.ok{color:var(--ok);font-weight:700}.status.err{color:var(--err);font-weight:700}
+.rec{background:var(--err)!important}
+.lbl{display:block;margin:10px 0 4px;font-weight:700;font-size:15px}
+input[type=text],input[type=tel],input[type=password],select{width:100%;min-height:50px;border:1px solid var(--line);border-radius:12px;padding:0 12px;font-size:16px;background:#fff}
+.consent{background:var(--bg2);border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.6;margin:10px 0}
+.consent ul{margin:6px 0;padding-left:18px}
+.chk{display:flex;gap:10px;align-items:flex-start;margin:12px 0;font-size:15px;line-height:1.5}
+.chk input{width:24px;height:24px;margin-top:2px;flex:none}
+.done{text-align:center;padding:24px 0}.done .big{font-size:64px}
+.hidden{display:none!important}
+.kid{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;min-height:68px;border:2px solid transparent;border-radius:16px;background:var(--bg2);padding:12px 16px;margin:0 0 10px;cursor:pointer;text-align:left;font:inherit;color:var(--ink)}
+.kid .kn{font-size:20px;font-weight:800}.kid .ks{font-size:14px;color:var(--mut)}.kid:active{border-color:var(--coral)}.kid.off{opacity:.75}
+.btn.danger{background:#fff;color:var(--err);border:2px solid var(--err)}.btn.danger[disabled]{background:#f3f4f6;color:#9ca3af;border-color:#d1d5db}
+.usebox{background:#eff6ff;border:1px solid #93c5fd;color:#1e3a8a;border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.7;margin:0 0 12px}
+.usebar{background:#f0fdf4;border:1px solid #86efac;color:#166534;border-radius:12px;padding:8px 12px;font-size:14px;margin:0 0 12px}
+.who{font-size:15px;margin:0 0 12px;color:var(--mut)}.who b{color:var(--ink)}
+
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+"use strict";
+/* ===== 설정 (배포 시 여기만 고친다) ===== */
+const CONFIG = {
+  ENDPOINT: "https://script.google.com/macros/s/AKfycbzq8DqUSJxpB4Xv6O1C57-NWu5q5am3Yg0cExM3KcoKkF-GxTk1yRJmEaXo16iN4KPFyA/exec",                    // Apps Script 웹앱 URL. 비어 있으면 저장하지 않는다.
+  CONSENT_VERSION: "bb-v3",        // 동의 문구를 바꾸면 버전도 올린다.
+  CONTACT: "ajh7973@naver.com",
+  MAX_REC_MS: 10000,
+  UPLOAD_TIMEOUT_MS: 30000,
+  AUDIO_PRAISE: ""                 // 대표님 칭찬 음성이 준비되면 "audio/praise.mp3" 로 바꾼다. 비어 있으면 소리 없이 화면만 바뀐다.
+};
+/* ===== 콘텐츠 (PLAY별 목표 문장 1개, 2026.11.16 확정) =====
+   PLAY 하나에 목표 문장 1개, 영상, 음성을 이 표 한 곳에서 연결한다. 같은 문장을 다른 PLAY에 다시 배정해도 된다.
+   문장 ID와 문장 원문은 서버(Code.gs)의 SENTENCES와 같아야 저장된다. PLAY 5, 10(컬러링)은 웹 목록에 없다. */
+const SENTENCES = {
+  s01:"It's an apple.", s05:"I like an apple.", s11:"It's a cat.", s15:"I like a cat."
+};
+const PLAYS = [
+  {id:"play01", no:1, name:"사과 농장",             icon:"🍎", sid:"s01", video:"video/play01.mp4", audio:"audio/s01.mp3"},
+  {id:"play02", no:2, name:"사과 기차",             icon:"🚂", sid:"s01", video:"video/play02.mp4", audio:"audio/s01.mp3"},
+  {id:"play03", no:3, name:"사과 가게",             icon:"🏪", sid:"s05", video:"video/play03.mp4", audio:"audio/s05.mp3"},
+  {id:"play04", no:4, name:"사과 피크닉",           icon:"🧺", sid:"s05", video:"video/play04.mp4", audio:"audio/s05.mp3"},
+  {id:"play06", no:6, name:"장난감 상자에서 야옹!", icon:"🐱", sid:"s11", video:"video/play06.mp4", audio:"audio/s11.mp3"},
+  {id:"play07", no:7, name:"고양이 숨바꼭질",       icon:"🙈", sid:"s11", video:"video/play07.mp4", audio:"audio/s11.mp3"},
+  {id:"play08", no:8, name:"고양이 놀이터",         icon:"🛝", sid:"s15", video:"video/play08.mp4", audio:"audio/s15.mp3"},
+  {id:"play09", no:9, name:"유치원 친구 축제",       icon:"🎪", sid:"s15", video:"video/play09.mp4", audio:"audio/s15.mp3"}
+];
+/* ===== BOOK 2 자료 입력칸 (자료가 확정되면 아래 두 표만 채우면 된다. 다른 코드는 고치지 않는다) =====
+   1) SENTENCES_B2: 문장 ID와 영어 문장. 같은 ID와 문장이 서버(Code.gs)의 SENTENCES_B2에도 똑같이 있어야 저장된다.
+   2) PLAYS_B2: PLAY 번호, 놀이 제목, 아이콘, 문장 ID, 영상 경로, 음성 경로. id 는 "b2play" + 두 자리 번호(예: b2play01).
+   예)  const SENTENCES_B2 = { b2s01:"문장 원문" };
+        const PLAYS_B2 = [ {id:"b2play01", no:1, name:"놀이 제목", icon:"🍎", sid:"b2s01", video:"video/b2play01.mp4", audio:"audio/b2s01.mp3"} ];
+   PLAYS_B2 가 비어 있으면 앱은 BOOK 1 만 있는 지금 모습 그대로 보이고, 하나라도 채우면 메인에 BOOK 1 / BOOK 2 선택이 생긴다. */
+const SENTENCES_B2 = {
+  b2s01:"It's fun.", b2s02:"It's a cake.", b2s03:"Here you are.", b2s04:"Thank you.",
+  b2s05:"Hello!", b2s06:"Bye-bye!"      /* b2s05, b2s06 (HELLO, BYE-BYE 문장)은 임시 표기. 대표님 확정 필요 */
+};
+const PLAYS_B2 = [
+  {id:"b2hello",  label:"HELLO",   no:"", name:"인사하기",     icon:"👋", sid:"b2s05", video:"video/b2hello.mp4",  audio:"",                 refInVideo:true},
+  {id:"b2play01", no:1, name:"놀이공원 입구", icon:"🎡", sid:"b2s03", video:"video/b2play01.mp4", audio:"audio/b2s03.mp3", refInVideo:true},
+  {id:"b2play02", no:2, name:"해적선",       icon:"🏴‍☠️", sid:"b2s01", video:"video/b2play02.mp4", audio:"audio/b2s01.mp3", refInVideo:true},
+  {id:"b2play03", no:3, name:"수족관",       icon:"🐠", sid:"b2s03", video:"video/b2play03.mp4", audio:"audio/b2s03.mp3", refInVideo:true},
+  {id:"b2play04", no:4, name:"회전목마",     icon:"🎠", sid:"b2s01", video:"video/b2play04.mp4", audio:"audio/b2s01.mp3", refInVideo:true},
+  {id:"b2play06", no:6, name:"케이크 상자",  icon:"🎁", sid:"b2s02", video:"video/b2play06.mp4", audio:"audio/b2s02.mp3", refInVideo:true},
+  {id:"b2play07", no:7, name:"딸기 케이크",  icon:"🍰", sid:"b2s02", video:"video/b2play07.mp4", audio:"audio/b2s02.mp3", refInVideo:true},
+  {id:"b2play08", no:8, name:"선물 받기",    icon:"💝", sid:"b2s04", video:"video/b2play08.mp4", audio:"audio/b2s04.mp3", refInVideo:true},
+  {id:"b2play09", no:9, name:"친구 파티",    icon:"🎉", sid:"b2s04", video:"video/b2play09.mp4", audio:"audio/b2s04.mp3", refInVideo:true},
+  {id:"b2bye",    label:"BYE-BYE", no:"", name:"작별 인사",    icon:"🌈", sid:"b2s06", video:"video/b2bye.mp4",    audio:"",                 refInVideo:true}
+];
+/* 놀이 제목(name)과 아이콘은 영상 장면을 보고 붙인 임시 표기다. 대표님이 정한 이름으로 바꾼다.
+   refInVideo:true = 기준 음성이 영상 안에 이미 들어 있다. 영상이 끝나도 같은 음성을 자동으로 다시 틀지 않고 바로 말하기 단계로 간다.
+   audio 는 "다시 듣기"를 눌렀을 때만 쓰며, 비어 있으면 "영상 다시 보기"로 대신한다. 순서를 강제하지 않는다(카드는 아무 것이나 먼저 눌러도 된다). */
+Object.assign(SENTENCES, SENTENCES_B2);
+PLAYS.forEach(p=>{ p.book="b1"; }); PLAYS_B2.forEach(p=>{ p.book="b2"; });
+const ALL_PLAYS = PLAYS.concat(PLAYS_B2);
+const BOOKS = [{id:"b1",name:"BOOK 1",list:PLAYS},{id:"b2",name:"BOOK 2",list:PLAYS_B2}].filter(b=>b.list.length);
+const lab = p => p.label || ("PLAY "+p.no);
+let curBook = "b1";
+
+const AGE_BANDS = ["18~23개월","만 2세","만 3세","만 4세","만 5세","만 6~7세"];
+
+/* ===== 저장소 (localStorage가 막혀도 동작) ===== */
+const mem = {};
+const store = {
+  get(k){ try{ const v = localStorage.getItem(k); return v===null? (mem[k]??null) : v; }catch(e){ return mem[k]??null; } },
+  set(k,v){ mem[k]=v; try{ localStorage.setItem(k,v); }catch(e){} },
+  del(k){ delete mem[k]; try{ localStorage.removeItem(k); }catch(e){} }
+};
+const J = (k,d)=>{ try{ const v=store.get(k); return v?JSON.parse(v):d; }catch(e){ return d; } };
+const S = (k,v)=>store.set(k,JSON.stringify(v));
+
+/* ===== 상태 ===== */
+let profile = null;                       // 서버가 확인해 준 값만 메모리에 둔다: {phoneMasked, children:[{childId,order,ageBand,status,consentVersion,consentRd}]}
+let cur = null;                           // 지금 말하는 아이의 ID. 메모리에만 둔다(저장하지 않음). 앱을 다시 열면 항상 서버 확인과 아이 선택부터 시작한다.
+let auth = J("bb_auth", null);            // {token}: 세션 토큰만 저장한다. 저장돼 있다는 사실로는 로그인으로 보지 않고, 열 때마다 서버가 확인한다.
+let entryNotice = "";                     // 처음 화면에 한 번 보여 줄 안내
+let takes = J("bb_takes", {});            // "childId|play|sentence" -> 회차
+let session = null;                        // 현재 PLAY 진행 상태
+let curAudio = null, curStream = null, recorder = null, recTimer = null, recTick = null;
+const app = document.getElementById("app");
+const $ = (s,r=document)=>r.querySelector(s);
+const esc = t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const PHONE_RE = /^01[016789]\d{7,8}$/;
+const PIN_RE = /^\d{6}$/;
+const MAX_KIDS = 5;
+const ORD = ["첫째","둘째","셋째","넷째","다섯째"];
+const kidLabel = c => `${ORD[c.order-1] || (c.order+"번째")} · ${c.ageBand}`;
+const curKid = () => (profile && profile.children.find(c=>c.childId===cur)) || null;
+function phoneDigits(v){ return String(v||"").replace(/\D/g,""); }
+function nowIso(){ return new Date().toISOString(); }
+function purgeTakes(cid){ Object.keys(takes).forEach(k=>{ if(k.startsWith(cid+"|")) delete takes[k]; }); S("bb_takes", takes); }
+
+/* ===== 화면: 처음 / 등록 / 로그인 / PIN 변경 / 아이 선택 / 재동의 ===== */
+const CONSENT_BOX = `<div class="consent">
+    <b>수집하는 정보</b>
+    <ul><li>아이가 따라 말한 목소리 녹음(문장별 파일)</li><li>연령대, 놀이·문장 번호, 녹음 날짜와 시간, 녹음 길이</li><li>동의 내용과 동의 시각</li><li>보호자 휴대폰 번호(동의와 삭제 요청을 확인하기 위한 연락처)</li><li>보호자 PIN(암호화된 값으로만 저장)과 로그인 확인 정보</li></ul>
+    <b>이용 목적</b>
+    <ul><li>(필수) 아이가 말한 녹음을 저장하고 서비스 운영과 품질 확인에 사용합니다.</li><li>(필수) 보호자 휴대폰 번호는 동의와 삭제 요청의 본인 확인, 서비스 관련 안내에만 사용합니다.</li><li>(선택) 레인보우애플 발화 분석 방법의 연구개발과 검증에 사용합니다. 선택하지 않아도 이용할 수 있습니다.</li></ul>
+    <b>보관 기간</b>
+    <ul><li>서비스 종료 시까지 보관합니다. 삭제를 요청하시면 확인 후 녹음 파일과 기록을 지우며, 파일은 Google Drive 휴지통을 거쳐 30일 안에 완전히 삭제됩니다. 동의와 삭제를 처리한 이력(가명 ID와 시각만, 휴대폰 번호 제외)은 증빙을 위해 남을 수 있습니다.</li></ul>
+    <b>동의 철회와 삭제</b>
+    <ul><li>앱의 "동의 관리"에서 아이별로 동의 철회(이후 녹음 저장과 활용 중단)와 연구개발 활용 동의 철회를 할 수 있어요. 녹음과 기록의 삭제는 ${esc(CONFIG.CONTACT)} 로 요청해 주세요. 동의를 철회해도 이미 저장된 녹음은 삭제하기 전까지 남습니다.</li></ul>
+    <b>외부 서비스</b>
+    <ul><li>녹음 저장에 Google 서비스(Google Drive, Apps Script)를 사용합니다.</li></ul>
+  </div>`;
+const CHK1 = `<label class="chk"><input type="checkbox" id="c1"><span><b>(필수)</b> 저는 아이의 법정대리인(보호자)이며, 위 내용을 확인하고 아이의 목소리 녹음과 저장, 발화 분석에 동의합니다.</span></label>`;
+const CHK2 = (on)=>`<label class="chk"><input type="checkbox" id="c2" ${on?"checked":""}><span><b>(선택)</b> 녹음을 레인보우애플 발화 분석 연구개발과 검증에 활용하는 것에 동의합니다.</span></label>`;
+const USE_GUIDE = `<div class="usebox" id="usebox"><b>서비스 이용 안내</b><br>
+  · 이용 기간은 <b>보호자 최초 등록일부터 30일</b>이에요. (등록한 날을 1일째로 세요)<br>
+  · 기간이 끝나면 <b>새 녹음 저장과 아이 추가</b>가 멈춰요.<br>
+  · 기간이 끝난 뒤에도 로그인, 내 정보 확인, 동의 철회는 할 수 있고, 삭제는 메일로 요청하실 수 있어요.<br>
+  · 기간이 끝나도 저장된 녹음은 자동으로 삭제되지 않아요. 지우려면 ${esc(CONFIG.CONTACT)} 로 삭제를 요청해 주세요.<br>
+  · 기간 연장은 ${esc(CONFIG.CONTACT)} 로 문의해 주세요.<br>
+  <span style="color:var(--mut)">이 안내는 개인정보 수집·이용 동의와는 별개예요.</span></div>`;
+const useOf = ()=> profile?.use || null;
+const dateKo = iso=>{ const m=String(iso||"").match(/^(\d{4})-(\d{2})-(\d{2})$/); return m? `${m[1]}년 ${+m[2]}월 ${+m[3]}일` : ""; };
+function useLine(){
+  const u=useOf(); if(!u) return "";
+  return u.expired? `<div class="banner err"><b>이용 기간이 끝났어요.</b> (${esc(dateKo(u.endDate))}까지) 새 녹음은 저장되지 않아요. 저장된 녹음은 그대로 있고, 로그인과 동의 철회는 할 수 있고, 삭제는 메일로 요청하실 수 있어요. 연장은 ${esc(CONFIG.CONTACT)} 로 문의해 주세요.</div>`
+    : `<div class="usebar">이용 기간 <b>${u.daysLeft}일 남았어요</b> · ${esc(dateKo(u.endDate))}까지</div>`;
+}
+const noServer = ()=> CONFIG.ENDPOINT? "" : `<div class="banner err">저장 서버가 아직 연결되지 않았어요. 지금은 이용할 수 없어요.</div>`;
+const msgTo = (sel)=>(t,c)=>{ const e=$(sel); if(e){ e.textContent=t; e.className="status "+(c||""); } };
+function setProfile(r){
+  profile = {phoneMasked:r.phoneMasked||"", children:r.children||[], use:r.use||null};
+  if(cur && !profile.children.some(c=>c.childId===cur && c.status==="active")) cur=null;
+  const ids = new Set(profile.children.map(c=>c.childId)), before = Object.keys(takes).length;   // 이 계정에 없는 아이(다른 기기에서 삭제된 아이 포함)의 회차 기록은 기기에서 지운다
+  Object.keys(takes).forEach(k=>{ if(!ids.has(k.split("|")[0])) delete takes[k]; });
+  if(Object.keys(takes).length!==before) S("bb_takes", takes);
+}
+function setAuth(r){ auth = {token:r.token}; S("bb_auth", auth); setProfile(r); }
+function clearAuth(){ auth=null; profile=null; cur=null; store.del("bb_auth"); }
+function toLogin(notice){ clearAuth(); viewLogin({notice:notice||"로그인 기간이 끝났어요. 번호와 PIN으로 다시 로그인해 주세요."}); }
+function errText(code){
+  return ({
+    bad_code:"초대 코드를 확인해 주세요. 코드가 맞는데 안 되면 안내해 주신 분께 문의해 주세요.",
+    code_limited:"지금은 확인할 수 없어요. 잠시 뒤에 다시 시도해 주세요.",
+    bad_phone:"휴대폰 번호를 확인해 주세요. (예: 01012345678)",
+    bad_pin:"PIN은 숫자 6자리예요. 123456, 111111처럼 쉬운 숫자는 쓸 수 없어요.",
+    same_pin:"새 PIN은 지금 PIN과 달라야 해요.",
+    bad_age:"아이 연령대를 선택해 주세요.",
+    phone_exists:"이미 등록된 번호예요. 아래 '로그인'으로 들어가 주세요.",
+    bad_credentials:"번호나 PIN이 맞지 않아요. 다시 확인해 주세요.",
+    locked:"틀린 횟수가 많아 15분 동안 확인할 수 없어요. 잠시 뒤에 다시 시도해 주세요.",
+    temp_expired:"임시 PIN의 사용 기간(24시간)이 지났어요. 다시 재설정을 요청해 주세요.",
+    no_consent:"동의 내용을 확인해 주세요.",
+    too_many_children:"아이는 한 계정에 최대 5명까지 등록할 수 있어요.",
+    child_inactive:"이 아이는 지금 녹음을 저장할 수 없는 상태예요. (동의 철회 또는 삭제)",
+    child_not_found:"이 계정에서 해당 아이를 찾을 수 없어요. 아이를 다시 선택해 주세요.",
+    reconsent_required:"동의 내용이 바뀌어 다시 동의가 필요해요.",
+    use_expired:"이용 기간이 끝나서 새 녹음은 저장할 수 없어요. 연장은 "+CONFIG.CONTACT+" 로 문의해 주세요.",
+    delete_incomplete:"삭제를 끝까지 마치지 못했어요. 잠시 뒤에 다시 시도하거나 메일로 알려 주세요."
+  })[code] || "처리하지 못했어요. 잠시 뒤에 다시 시도해 주세요.";
+}
+function viewEntry(){
+  stopAll(); const n=entryNotice; entryNotice="";
+  app.innerHTML = `
+  <h1>봉봉이와 영어 말하기</h1>
+  <p class="sub">보호자 확인 후 시작해요. 한 번 등록하면 다음부터는 번호와 PIN으로 간단히 들어와요.</p>
+  ${noServer()}
+  <div class="usebar">이용 기간: 보호자 최초 등록일부터 <b>30일</b></div>
+  ${n? `<div class="banner">${esc(n)}</div>` : ""}
+  <button class="btn" id="goReg" ${CONFIG.ENDPOINT?"":"disabled"}>처음이에요 (보호자 등록)</button>
+  <div style="height:10px"></div>
+  <button class="btn ghost" id="goLogin" ${CONFIG.ENDPOINT?"":"disabled"}>이미 등록했어요 (로그인)</button>`;
+  $("#goReg").addEventListener("click", viewRegister); $("#goLogin").addEventListener("click", ()=>viewLogin({}));
+}
+function viewRegister(){
+  stopAll();
+  app.innerHTML = `
+  <div class="top"><button class="link" id="back">← 처음으로</button><div></div></div>
+  <h1>보호자 등록</h1>
+  <p class="sub">처음 한 번만 하면 돼요. 형제자매는 등록한 뒤에 '아이 추가'로 넣을 수 있어요.</p>
+  ${noServer()}
+  ${USE_GUIDE}
+  ${CONSENT_BOX}
+  <div class="banner">보호자 확인은 휴대폰 번호와 PIN으로 해요. 문자(SMS) 인증은 하지 않아서, 입력한 번호가 본인 것인지는 확인하지 않아요. PIN은 다른 사람에게 알려 주지 마세요.</div>
+  <label class="lbl" for="inv">초대 코드</label>
+  <input id="inv" type="text" maxlength="20" autocapitalize="characters" autocomplete="off" placeholder="안내받은 초대 코드를 입력해 주세요">
+  <label class="lbl" for="ph">보호자 휴대폰 번호 (필수)</label>
+  <input id="ph" type="tel" inputmode="numeric" maxlength="13" autocomplete="tel" placeholder="예) 01012345678">
+  <label class="lbl" for="pin">보호자 PIN (숫자 6자리, 다음에 로그인할 때 써요)</label>
+  <input id="pin" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password" placeholder="숫자 6자리">
+  <label class="lbl" for="pin2">PIN 한 번 더</label>
+  <input id="pin2" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password" placeholder="숫자 6자리">
+  <label class="lbl" for="age">첫 번째 아이 연령대</label>
+  <select id="age"><option value="">선택해 주세요</option>${AGE_BANDS.map(a=>`<option>${a}</option>`).join("")}</select>
+  ${CHK1}${CHK2(false)}
+  <div id="cmsg" class="status"></div>
+  <button class="btn" id="go" disabled>등록하고 시작하기</button>
+  <div style="height:10px"></div>
+  <button class="btn ghost" id="toLogin" style="display:none">이미 등록했어요 (로그인)</button>`;
+  const msg = msgTo("#cmsg");
+  const upd = ()=>{ $("#go").disabled = !(CONFIG.ENDPOINT && $("#c1").checked && $("#age").value && $("#inv").value.trim().length>=4 && PHONE_RE.test(phoneDigits($("#ph").value)) && PIN_RE.test($("#pin").value) && $("#pin").value===$("#pin2").value); };
+  ["#c1","#age","#inv","#ph","#pin","#pin2"].forEach(x=>$(x).addEventListener("input",upd));
+  $("#back").addEventListener("click", viewEntry); $("#toLogin").addEventListener("click", ()=>viewLogin({}));
+  $("#go").addEventListener("click", async ()=>{
+    $("#go").disabled=true; msg("등록하는 중…");
+    try{
+      const r = await post({action:"register", inviteCode:$("#inv").value.trim().toUpperCase(), phone:phoneDigits($("#ph").value), pin:$("#pin").value,
+        ageBand:$("#age").value, consentVersion:CONFIG.CONSENT_VERSION, consentRd:$("#c2").checked, at:nowIso()});
+      if(!r || !r.ok){ msg(errText(r&&r.error),"err"); if(r&&r.error==="phone_exists") $("#toLogin").style.display="block"; $("#go").disabled=false; return; }
+      setAuth(r); afterAuth();
+    }catch(e){ msg("인터넷 연결을 확인하고 다시 눌러 주세요.","err"); $("#go").disabled=false; }
+  });
+}
+function viewLogin(o){
+  stopAll(); const notice=(o&&o.notice)||"";
+  app.innerHTML = `
+  <div class="top"><button class="link" id="back">← 처음으로</button><div></div></div>
+  <h1>로그인</h1>
+  <p class="sub">등록할 때 정한 보호자 휴대폰 번호와 PIN을 입력해 주세요.</p>
+  ${noServer()}
+  ${notice? `<div class="banner">${esc(notice)}</div>` : ""}
+  <label class="lbl" for="lph">보호자 휴대폰 번호</label>
+  <input id="lph" type="tel" inputmode="numeric" maxlength="13" autocomplete="tel" placeholder="예) 01012345678">
+  <label class="lbl" for="lpin">PIN (숫자 6자리)</label>
+  <input id="lpin" type="password" inputmode="numeric" maxlength="6" autocomplete="current-password" placeholder="숫자 6자리">
+  <div id="cmsg" class="status"></div>
+  <button class="btn" id="lgo" disabled>로그인</button>
+  <p class="sub" style="margin-top:14px">PIN을 잊으셨나요? <a href="mailto:${esc(CONFIG.CONTACT)}?subject=${encodeURIComponent("[봉봉이와 영어 말하기] PIN 재설정 요청")}">${esc(CONFIG.CONTACT)}</a> 로 요청해 주세요. 번호만으로는 재설정되지 않아요. 운영자가 등록된 번호로 전화해 확인한 뒤 임시 PIN을 알려 드려요.</p>`;
+  const upd=()=>{ $("#lgo").disabled = !(CONFIG.ENDPOINT && PHONE_RE.test(phoneDigits($("#lph").value)) && PIN_RE.test($("#lpin").value)); };
+  ["#lph","#lpin"].forEach(x=>$(x).addEventListener("input",upd));
+  $("#back").addEventListener("click", viewEntry);
+  $("#lgo").addEventListener("click", async ()=>{
+    const msg=msgTo("#cmsg"); $("#lgo").disabled=true; msg("확인하는 중…");
+    const ph=phoneDigits($("#lph").value);
+    try{
+      const r = await post({action:"login", phone:ph, pin:$("#lpin").value});
+      if(r && r.error==="pin_change_required"){ viewChangePin({phone:ph, forced:true, notice:"임시 PIN으로 확인됐어요. 앞으로 쓸 새 PIN을 정해 주세요."}); return; }
+      if(!r || !r.ok){ msg(errText(r&&r.error),"err"); $("#lgo").disabled=false; return; }
+      setAuth(r); afterAuth();
+    }catch(e){ msg("인터넷 연결을 확인하고 다시 눌러 주세요.","err"); $("#lgo").disabled=false; }
+  });
+}
+function viewChangePin(o){
+  stopAll(); o=o||{};
+  app.innerHTML = `
+  <div class="top"><button class="link" id="back">← 돌아가기</button><div></div></div>
+  <h1>PIN 변경</h1>
+  ${o.notice? `<div class="banner">${esc(o.notice)}</div>` : `<p class="sub">현재 PIN을 확인한 뒤 새 PIN으로 바꿔요. 바꾸면 다른 기기의 로그인은 모두 풀려요.</p>`}
+  <label class="lbl" for="cph">보호자 휴대폰 번호</label>
+  <input id="cph" type="tel" inputmode="numeric" maxlength="13" autocomplete="tel" value="${esc(o.phone||"")}" placeholder="예) 01012345678">
+  <label class="lbl" for="opin">${o.forced?"임시 PIN":"현재 PIN"} (숫자 6자리)</label>
+  <input id="opin" type="password" inputmode="numeric" maxlength="6" autocomplete="current-password" placeholder="숫자 6자리">
+  <label class="lbl" for="npin">새 PIN (숫자 6자리)</label>
+  <input id="npin" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password" placeholder="숫자 6자리">
+  <label class="lbl" for="npin2">새 PIN 한 번 더</label>
+  <input id="npin2" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password" placeholder="숫자 6자리">
+  <div id="cmsg" class="status"></div>
+  <button class="btn" id="go" disabled>PIN 바꾸기</button>`;
+  const upd=()=>{ $("#go").disabled = !(PHONE_RE.test(phoneDigits($("#cph").value)) && PIN_RE.test($("#opin").value) && PIN_RE.test($("#npin").value) && $("#npin").value===$("#npin2").value); };
+  ["#cph","#opin","#npin","#npin2"].forEach(x=>$(x).addEventListener("input",upd)); upd();
+  $("#back").addEventListener("click", ()=> (profile&&auth)? viewManage() : viewLogin({}));
+  $("#go").addEventListener("click", async ()=>{
+    const msg=msgTo("#cmsg"); $("#go").disabled=true; msg("바꾸는 중…");
+    try{
+      const r = await post({action:"change_pin", phone:phoneDigits($("#cph").value), pin:$("#opin").value, newPin:$("#npin").value});
+      if(!r || !r.ok){ msg(errText(r&&r.error),"err"); $("#go").disabled=false; return; }
+      setAuth(r); entryNotice=""; afterAuth();
+    }catch(e){ msg("인터넷 연결을 확인하고 다시 눌러 주세요.","err"); $("#go").disabled=false; }
+  });
+}
+/* 로그인 직후와 앱을 다시 열었을 때: 아이가 한 명이고 사용 중이면 바로 PLAY 선택, 아니면 아이를 먼저 고른다. 선택은 저장하지 않는다. */
+function afterAuth(){
+  const ks = profile.children, act = ks.filter(k=>k.status==="active");
+  if(ks.length===1 && act.length===1){ cur=act[0].childId; enterKid(); return; }
+  cur=null; viewPick();
+}
+function enterKid(){
+  const k=curKid();
+  if(!k || k.status!=="active"){ cur=null; viewPick(); return; }
+  if(k.consentVersion!==CONFIG.CONSENT_VERSION){ viewReconsent(k); return; }
+  viewHome();
+}
+function viewPick(notice){
+  stopAll(); session=null; cur=null;
+  const ks=profile.children;
+  app.innerHTML = `
+  <div class="top"><div></div><button class="link" id="mng">동의 관리</button></div>
+  <h1>누가 말할까요?</h1>
+  <p class="sub">${ks.length? "말할 아이를 골라 주세요. 녹음은 고른 아이별로 따로 저장돼요." : "등록된 아이가 없어요. 아이를 추가해 주세요."}</p>
+  ${notice? `<div class="banner">${esc(notice)}</div>` : ""}
+  <div>${ks.map(k=>`<button class="kid ${k.status==="active"?"":"off"}" data-id="${esc(k.childId)}"><span class="kn">${esc(kidLabel(k))}</span><span class="ks">${k.status==="active"?"눌러서 시작":"동의를 철회한 아이예요. 눌러서 다시 동의하기"}</span></button>`).join("")}</div>
+  ${ks.length<MAX_KIDS && !useOf()?.expired? `<button class="btn ghost" id="add">+ 아이 추가</button><div style="height:10px"></div>` : ""}
+  ${useOf()?.expired? useLine() : ""}
+  <button class="btn ghost small" id="lo">로그아웃</button>`;
+  document.querySelectorAll(".kid").forEach(b=>b.addEventListener("click",()=>{
+    const k=profile.children.find(c=>c.childId===b.dataset.id); if(!k) return;
+    if(k.status!=="active"){ viewReconsent(k); return; }
+    cur=k.childId; enterKid();
+  }));
+  if($("#add")) $("#add").addEventListener("click", ()=>viewAddChild());
+  $("#mng").addEventListener("click", ()=>viewManage()); $("#lo").addEventListener("click", doLogout);
+}
+function viewAddChild(){
+  stopAll();
+  app.innerHTML = `
+  <div class="top"><button class="link" id="back">← 돌아가기</button><div></div></div>
+  <h1>아이 추가</h1>
+  <p class="sub">아이마다 따로 동의하고, 아이마다 따로 저장돼요.</p>
+  ${CONSENT_BOX}
+  <label class="lbl" for="age">아이 연령대</label>
+  <select id="age"><option value="">선택해 주세요</option>${AGE_BANDS.map(a=>`<option>${a}</option>`).join("")}</select>
+  ${CHK1}${CHK2(false)}
+  <div id="cmsg" class="status"></div>
+  <button class="btn" id="go" disabled>아이 추가하기</button>`;
+  const upd=()=>{ $("#go").disabled=!($("#c1").checked && $("#age").value); };
+  ["#c1","#age"].forEach(x=>$(x).addEventListener("input",upd));
+  $("#back").addEventListener("click", ()=>viewPick());
+  $("#go").addEventListener("click", async ()=>{
+    const msg=msgTo("#cmsg"); $("#go").disabled=true; msg("추가하는 중…");
+    const had=new Set(profile.children.map(c=>c.childId));
+    try{
+      const r=await post({action:"add_child", token:auth.token, ageBand:$("#age").value, consentVersion:CONFIG.CONSENT_VERSION, consentRd:$("#c2").checked, at:nowIso()});
+      if(r&&r.error==="bad_session"){ toLogin(); return; }
+      if(!r||!r.ok){ msg(errText(r&&r.error),"err"); $("#go").disabled=false; return; }
+      setProfile(r); const nk=profile.children.find(c=>!had.has(c.childId)); cur=nk?nk.childId:null; enterKid();
+    }catch(e){ msg("인터넷 연결을 확인하고 다시 눌러 주세요.","err"); $("#go").disabled=false; }
+  });
+}
+function viewReconsent(k){          // 동의 문구가 바뀌었거나 철회한 아이: 등록 정보는 다시 받지 않고 그 아이의 동의만 다시 받는다
+  stopAll(); const wd = k.status==="withdrawn";
+  app.innerHTML = `
+  <div class="top"><button class="link" id="back">← 아이 선택</button><div></div></div>
+  <h1>${wd? "다시 동의하기" : "동의 내용이 바뀌었어요"}</h1>
+  <p class="sub"><b>${esc(kidLabel(k))}</b> · ${wd? "동의를 철회했던 아이예요. 다시 이용하려면 동의가 필요해요. 철회 전에 저장된 녹음은 그대로 있어요." : "계속 이용하시려면 아래 내용을 확인하고 다시 동의해 주세요."}</p>
+  ${CONSENT_BOX}
+  ${CHK1}${CHK2(wd? false : k.consentRd)}
+  <div id="cmsg" class="status"></div>
+  <button class="btn" id="go" disabled>동의하고 계속하기</button>`;
+  $("#c1").addEventListener("input",()=>{ $("#go").disabled=!$("#c1").checked; });
+  $("#back").addEventListener("click", ()=>viewPick());
+  $("#go").addEventListener("click", async ()=>{
+    const msg=msgTo("#cmsg"); $("#go").disabled=true; msg("기록하는 중…");
+    const r = await sendChildConsent("regrant", k.childId, {version:CONFIG.CONSENT_VERSION, rd:$("#c2").checked});
+    if(r.error==="bad_session"){ toLogin(); return; }
+    if(!r.ok){ msg(errText(r.error)==="처리하지 못했어요. 잠시 뒤에 다시 시도해 주세요."?"기록하지 못했어요. 인터넷을 확인하고 다시 눌러 주세요.":errText(r.error),"err"); $("#go").disabled=false; return; }
+    cur=k.childId; enterKid();
+  });
+}
+async function sendChildConsent(event, childId, c){        // 세션 토큰으로만 동작. 성공하면 서버가 준 아이 목록으로 화면 상태를 갱신한다. {ok, error}
+  if(!CONFIG.ENDPOINT || !auth?.token) return {ok:false,error:"bad_session"};
+  try{
+    const r = await post({action:"child_consent", event, childId, token:auth.token, consentVersion:c&&c.version, consentRd:!!(c&&c.rd), at:nowIso()});
+    if(r && r.ok) setProfile(r);
+    return r||{ok:false};
+  }catch(e){ return {ok:false,error:"network"}; }
+}
+async function doLogout(){
+  const tk = auth?.token; clearAuth();
+  if(tk){ try{ const r = await post({action:"logout", token:tk}); if(!r||!r.ok) throw 0; }catch(e){ entryNotice="이 기기에서는 로그아웃했어요. 인터넷 문제로 서버 로그아웃은 확인하지 못했어요."; } }
+  viewEntry();
+}
+async function refreshAndPick(notice){       // 서버 상태를 다시 받아 아이 선택으로
+  try{
+    const r = await post({action:"session_check", token:auth.token});
+    if(r && r.ok){ setProfile(r); cur=null; viewPick(notice); return; }
+    toLogin();
+  }catch(e){ if(profile) viewPick(notice); else viewEntry(); }
+}
+
+/* ===== 화면: 메인 ===== */
+function viewHome(){
+  stopAll(); session=null;
+  const k=curKid(); if(!k){ viewPick(); return; }
+  if(!BOOKS.some(b=>b.id===curBook)) curBook=BOOKS[0].id;
+  const shown=BOOKS.find(b=>b.id===curBook).list;
+  app.innerHTML = `
+  <div class="top"><div></div><button class="link" id="mng">동의 관리</button></div>
+  <h1>봉봉이와 영어 말하기</h1>
+  <div class="who">지금 말하는 아이: <b>${esc(kidLabel(k))}</b> <button class="link" id="swap">바꾸기 · 추가</button></div>
+  ${useLine()}
+  <p class="sub">${useOf()?.expired? "" : "오늘은 봉봉이와 어떤 놀이를 해볼까?"}</p>
+  ${CONFIG.ENDPOINT? "" : `<div class="banner err">저장 서버가 아직 연결되지 않았어요. 지금은 녹음이 저장되지 않습니다.</div>`}
+  ${useOf()?.expired||BOOKS.length<2? "" : `<div class="tabs" role="tablist">${BOOKS.map(b=>`<button class="tab" role="tab" data-book="${b.id}" aria-selected="${b.id===curBook}">${b.name}</button>`).join("")}</div>`}
+  ${useOf()?.expired? "" : `<div class="grid">${shown.map(p=>`<div class="card" role="button" tabindex="0" data-id="${p.id}"><span class="no">${lab(p)}</span><span class="ic" data-ic="${p.id}">${p.icon}</span><span class="nm">${esc(p.name)}</span></div>`).join("")}</div>`}`;
+  document.querySelectorAll(".card").forEach(c=>{
+    const open=()=>viewPlay(ALL_PLAYS.find(p=>p.id===c.dataset.id));
+    c.addEventListener("click",open); c.addEventListener("keydown",e=>{ if(e.key==="Enter") open(); });
+  });
+  // 활동북 이미지가 있으면 이모지 대신 사용 (img/play01.png ...)
+  document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{ curBook=b.dataset.book; viewHome(); }));
+  shown.forEach(p=>{ const im=new Image(); im.onload=()=>{ const el=$(`[data-ic="${p.id}"]`); if(el) el.innerHTML=`<img alt="" src="${im.src}">`; }; im.src=`img/${p.id}.png`; });
+  $("#mng").addEventListener("click", ()=>viewManage()); $("#swap").addEventListener("click", ()=>viewPick());
+}
+
+/* ===== 화면: 동의·삭제 관리 (철회와 삭제를 구분한다) ===== */
+function viewManage(notice){
+  stopAll();
+  if(!profile||!auth?.token){ viewEntry(); return; }
+  const ks=profile.children;
+  app.innerHTML = `
+  <div class="top"><button class="link" id="back">← 돌아가기</button><div></div></div>
+  <h2>동의 관리</h2>
+  <p class="sub">보호자 연락처: <b>${esc(profile.phoneMasked||"-")}</b>${useOf()? `<br>등록일: <b>${esc(dateKo(useOf().registeredDate))}</b> · 이용 종료일: <b>${esc(dateKo(useOf().endDate))}</b>${useOf().expired? " (종료)" : ` (${useOf().daysLeft}일 남음)`}` : ""}</p>
+  ${useOf()?.expired? useLine() : ""}
+  <div class="banner"><b>철회와 삭제는 달라요.</b><br>· <b>동의 철회</b>: 앞으로 녹음을 저장하거나 활용하지 않아요. 이미 저장된 녹음은 그대로 남아요.<br>· <b>삭제</b>: 저장된 녹음과 기록을 지우는 것은 메일로 요청해 주세요. 요청을 확인한 뒤 지워 드려요.</div>
+  ${notice? `<div class="banner" style="background:#f0fdf4;border-color:#86efac;color:#166534">${esc(notice)}</div>` : ""}
+  ${ks.length? ks.map(k=>`<div class="consent" data-k="${esc(k.childId)}">
+    <b>${esc(kidLabel(k))}</b><br><span style="color:var(--mut)">ID ${esc(k.childId)}</span><br>
+    상태: <b>${k.status==="active"?"사용 중":"동의 철회됨"}</b> · 연구개발 활용: <b>${k.consentRd?"동의함":"동의하지 않음"}</b>
+    ${k.consentRd? `<button class="btn ghost small" data-act="rd" style="margin-top:8px">연구개발 활용 동의 철회</button>` : ""}
+    ${k.status==="active"? `<button class="btn ghost small" data-act="wd" style="margin-top:8px">동의 철회 (녹음 저장 중단)</button>` : ""}
+    <a class="btn ghost small" style="display:block;text-align:center;text-decoration:none;margin-top:8px" href="mailto:${esc(CONFIG.CONTACT)}?subject=${encodeURIComponent("봉봉이 녹음·기록 삭제 요청")}&body=${encodeURIComponent("아이 ID: "+k.childId+"\n보호자 휴대폰 번호 끝 4자리: \n\n위 아이의 녹음과 기록의 삭제를 요청합니다.")}">이 아이의 녹음·기록 삭제 요청 (메일)</a>
+  </div>`).join("") : `<p class="sub">등록된 아이가 없어요.</p>`}
+  <h2 style="margin-top:18px">보호자 계정</h2>
+  ${ks.length<MAX_KIDS && !useOf()?.expired? `<button class="btn ghost small" id="add">+ 아이 추가</button><div style="height:8px"></div>` : ""}
+  <button class="btn ghost small" id="pinchg">PIN 변경</button><div style="height:8px"></div>
+  <button class="btn ghost small" id="logout">로그아웃</button><div style="height:8px"></div>
+  <p class="sub">계정과 모든 기록의 삭제도 <a href="mailto:${esc(CONFIG.CONTACT)}?subject=${encodeURIComponent("봉봉이 계정 삭제 요청")}&body=${encodeURIComponent("보호자 휴대폰 번호 끝 4자리: \n\n계정과 모든 아이의 녹음·기록의 삭제를 요청합니다.")}">메일로 요청</a>해 주세요.</p>
+  <div id="mmsg" class="status"></div>
+  <p class="sub">문의: <a href="mailto:${esc(CONFIG.CONTACT)}">${esc(CONFIG.CONTACT)}</a></p>`;
+  const msg=msgTo("#mmsg");
+  $("#back").addEventListener("click", ()=>{ if(curKid()) viewHome(); else viewPick(); });
+  $("#logout").addEventListener("click", doLogout);
+  $("#pinchg").addEventListener("click", ()=>viewChangePin({}));
+  if($("#add")) $("#add").addEventListener("click", ()=>viewAddChild());
+  document.querySelectorAll("[data-act]").forEach(b=>b.addEventListener("click", async ()=>{
+    const id=b.closest("[data-k]").dataset.k, k=ks.find(c=>c.childId===id); if(!k) return; const act=b.dataset.act;
+    const q = act==="wd" ? "동의를 철회할까요? 이후 이 아이의 녹음은 저장되지 않아요. 이미 저장된 녹음은 그대로 남고, 지우려면 '삭제'를 따로 해야 해요." : "연구개발 활용 동의를 철회할까요? 이 아이의 저장된 녹음도 연구개발에 쓰지 않도록 표시돼요. 서비스 이용과 저장은 계속돼요.";
+    if(!confirm(q)) return;
+    msg("처리하는 중…");
+    const r = await sendChildConsent(act==="wd"?"withdraw":"rd_withdraw", id, null);
+    if(r.error==="bad_session"){ toLogin("로그인 기간이 끝났어요. 다시 로그인한 뒤 철회해 주세요."); return; }
+    if(!r.ok){ msg("서버에 기록하지 못했어요. 인터넷을 확인하고 다시 눌러 주세요.","err"); return; }
+    viewManage(act==="wd"? "동의를 철회했어요. 이후 녹음은 저장되지 않아요. 저장된 녹음은 그대로 있어요." : "연구개발 활용 동의를 철회했어요.");
+  }));
+}
+function viewConfirmPin(o){
+  stopAll();
+  app.innerHTML = `
+  <div class="top"><button class="link" id="back">← 취소</button><div></div></div>
+  <h2>${esc(o.title)}</h2>
+  <div class="banner err">${esc(o.desc).replace(/\n/g,"<br>")}</div>
+  <label class="lbl" for="cpin">보호자 PIN (숫자 6자리)</label>
+  <input id="cpin" type="password" inputmode="numeric" maxlength="6" autocomplete="current-password" placeholder="숫자 6자리">
+  <div id="cmsg" class="status"></div>
+  <button class="btn danger" id="go" disabled>${esc(o.btn)}</button>`;
+  $("#cpin").addEventListener("input",()=>{ $("#go").disabled=!PIN_RE.test($("#cpin").value); });
+  $("#back").addEventListener("click", ()=>viewManage());
+  $("#go").addEventListener("click", async ()=>{
+    const msg=msgTo("#cmsg"); $("#go").disabled=true; msg("처리하는 중…");
+    try{
+      const r=await post(o.payload($("#cpin").value));
+      if(r&&r.error==="bad_session"){ toLogin(); return; }
+      if(!r||!r.ok){ msg(errText(r&&r.error),"err"); $("#go").disabled=!PIN_RE.test($("#cpin").value); return; }
+      o.done(r);
+    }catch(e){ msg("인터넷 연결을 확인하고 다시 눌러 주세요. 삭제가 끝났는지 확실하지 않으면 '동의·삭제 관리'에서 상태를 확인해 주세요.","err"); $("#go").disabled=false; }
+  });
+}
+
+/* ===== 화면: PLAY ===== */
+function viewPlay(play){
+  stopAll();
+  if(!profile || !auth?.token){ viewLogin({notice:"로그인이 필요해요."}); return; }
+  const k = curKid(); if(!k || k.status!=="active"){ viewPick(); return; }
+  if(useOf()?.expired){ viewHome(); return; }
+  if(k.consentVersion!==CONFIG.CONSENT_VERSION){ viewReconsent(k); return; }
+  session = {play, childId:k.childId, label:kidLabel(k), phase:"watch", pending:null, refDone:false, saved:0, failed:0};
+  renderPlay();
+}
+function renderPlay(){
+  stopAll();
+  const {play} = session, txt = SENTENCES[play.sid];
+  session.refDone=false; session.pending=null; session.phase="watch";
+  app.innerHTML = `
+  <div class="top"><button class="link" id="back">← PLAY 목록</button><div style="font-size:14px;color:var(--mut)">${lab(play)} · ${esc(play.name)}</div></div>
+  <div class="who" style="margin:0 0 6px">말하는 아이: <b>${esc(session.label)}</b></div>
+  <div class="step">STEP 1 · 봉봉이 영상</div>
+  <div class="video" id="vbox"><div class="ph">봉봉이 영상을 불러오는 중…</div></div>
+  <div class="step">STEP 2 · 듣고 따라 말하기</div>
+  <div class="sent">${esc(txt)}</div>
+  <div id="stat" class="status"></div>
+  <div id="ctl"></div>`;
+  $("#back").addEventListener("click", ()=>{ if(session.pending && !confirm("저장하지 않은 녹음이 있어요. 나갈까요?")) return; viewHome(); });
+  setupVideo();
+}
+/* 영상: 끝나면 같은 문장 음성을 이어서 들려준다. 영상 파일이 없거나 오류이면 음성 듣기부터 시작한다. */
+function setupVideo(){
+  const sess=session, box=$("#vbox"); const v=document.createElement("video");
+  v.controls=true; v.playsInline=true; v.preload="metadata"; v.setAttribute("playsinline","");
+  const alive=()=> session===sess && box.isConnected;     // 화면을 나간 뒤 늦게 도착한 이벤트는 무시
+  v.addEventListener("loadedmetadata",()=>{ if(!alive()) return; box.innerHTML=""; box.appendChild(v); const pr=v.play(); if(pr&&pr.catch) pr.catch(()=>{}); });   // 자동 시작을 시도하고, 브라우저가 막으면 아이가 재생 버튼을 누른다
+  v.addEventListener("error",()=>{
+    if(!alive()) return;
+    box.innerHTML=`<div class="ph"><b>봉봉이 영상이 아직 없어요</b><br>문장을 듣고 따라 말해봐요</div>`;
+    if(sess.phase==="watch"){ sess.phase="listen"; ctlListen(); }
+  });
+  v.addEventListener("ended",()=>{
+    if(!(alive() && sess.phase==="watch")) return;
+    if(sess.play.refInVideo){ sess.phase="speak"; sess.refDone=true; setStat("이제 따라 말해봐요!"); ctlSpeak(); return; }   // 기준 음성이 영상 안에 있으므로 다시 틀지 않는다(중복 재생 방지)
+    listenNow();
+  });
+  v.addEventListener("play",()=>{
+    if(!alive()) return;
+    if(sess.phase==="rec"||sess.phase==="review"){ try{v.pause();}catch(e){} return; }   // 녹음 중이거나 저장 전이면 영상 소리가 섞이지 않게 멈춘다
+    if(sess.phase!=="watch"){ stopAudio(); sess.phase="watch"; sess.refDone=false; ctlWatch(); }
+  });
+  ctlWatch(v);
+  v.src=session.play.video;
+}
+const setStat=(t,c)=>{ const s=$("#stat"); if(s){ s.textContent=t||""; s.className="status "+(c||""); } };
+const setCtl=h=>{ const c=$("#ctl"); if(c) c.innerHTML=h; };
+
+/* 기준 음성 재생. 결과: "ended"(끝까지 들음), "missing"(파일 없음), "blocked"(브라우저가 자동 재생을 막음) */
+function playRef(src,onend){
+  stopAudio(); const a=new Audio(src); curAudio=a; let finished=false;
+  const fin=(kind)=>{ if(finished) return; finished=true; if(curAudio===a) curAudio=null; onend(kind); };
+  a.addEventListener("ended",()=>fin("ended"));
+  a.addEventListener("error",()=>setTimeout(()=>fin("missing"),700));
+  const pr=a.play(); if(pr&&pr.catch) pr.catch(e=>{ if(e&&e.name==="NotAllowedError") fin("blocked"); else setTimeout(()=>fin("missing"),700); });
+}
+function ctlWatch(v){
+  setStat("영상을 끝까지 보면 봉봉이가 말해줘요 👀");
+  if(!session.play.audio){ setCtl(""); return; }     // 영상 속 음성만 있는 활동(HELLO, BYE-BYE)은 건너뛰기 없이 영상을 본다
+  setCtl(`<button class="btn ghost" id="skipv">👂 영상 건너뛰고 바로 듣기</button>`);
+  $("#skipv").addEventListener("click",()=>{ document.querySelectorAll("video").forEach(x=>{try{x.pause();}catch(e){}}); session.phase="listen"; listenNow(); });
+}
+function ctlListen(blocked){
+  setCtl(`<button class="btn" id="listen">👂 봉봉이 말 듣기</button>`);
+  setStat(blocked? "버튼을 눌러 봉봉이 말을 들어봐요" : "먼저 봉봉이의 말을 들어봐요");
+  $("#listen").addEventListener("click", listenNow);
+}
+function listenNow(){
+  const sess=session; sess.phase="listen";
+  setCtl(`<button class="btn" disabled>듣는 중…</button>`); setStat("잘 들어봐요 👂");
+  playRef(sess.play.audio,(kind)=>{
+    if(session!==sess || sess.phase!=="listen") return;
+    if(kind==="blocked"){ ctlListen(true); return; }     // 모바일이 자동 재생을 막으면 듣기 버튼으로 이어 간다
+    sess.refDone=true;
+    setStat(kind==="missing"? "기준 음성 파일이 아직 없어요(임시). 파일을 넣으면 소리가 나요." : "이제 따라 말해봐요!", kind==="missing"?"err":"");
+    ctlSpeak();
+  });
+}
+function ctlSpeak(){
+  session.phase="speak";
+  const hasAud=!!session.play.audio;
+  setCtl(`<button class="btn" id="rec">🎤 따라 말하기</button><div class="row"><button class="btn ghost small" id="again">${hasAud?"👂 다시 듣기":"▶ 영상 다시 보기"}</button></div>`);
+  $("#rec").addEventListener("click", startRec);
+  $("#again").addEventListener("click", hasAud? listenNow : ()=>renderPlay());
+}
+
+/* ===== 녹음 ===== */
+function pickMime(){ const c=["audio/webm;codecs=opus","audio/webm","audio/mp4","audio/ogg;codecs=opus"]; if(!window.MediaRecorder) return null; for(const m of c){ try{ if(MediaRecorder.isTypeSupported(m)) return m; }catch(e){} } return ""; }
+async function startRec(){
+  if(!session.refDone){ setStat("먼저 봉봉이의 말을 끝까지 들어야 해요","err"); return; }   // 기준 음성 종료 전에는 녹음 불가
+  if(curAudio){ return; }
+  if(!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder){ setStat("이 브라우저에서는 녹음을 쓸 수 없어요. Chrome 또는 Safari 최신 버전으로 열어 주세요.","err"); return; }
+  setStat("마이크를 준비하는 중…");
+  try{ curStream = await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:false}}); }
+  catch(e){ setStat("마이크 사용이 허용되지 않았어요. 주소창 옆 자물쇠 또는 브라우저 설정에서 마이크를 허용한 뒤 다시 눌러 주세요.","err"); return; }
+  const mime=pickMime(); let chunks=[];
+  try{ recorder = mime? new MediaRecorder(curStream,{mimeType:mime}) : new MediaRecorder(curStream); }catch(e){ stopStream(); setStat("녹음을 시작하지 못했어요. 다시 시도해 주세요.","err"); return; }
+  const t0=Date.now(); let aborted=false;
+  recorder.ondataavailable=e=>{ if(e.data&&e.data.size) chunks.push(e.data); };
+  recorder.onerror=()=>{ aborted=true; clearTimers(); stopStream(); setStat("녹음이 중간에 끊겼어요. 다시 녹음해 주세요.","err"); ctlSpeak(); };
+  recorder.onstop=()=>{
+    clearTimers(); stopStream(); if(aborted) return;
+    const dur=Date.now()-t0; const type=recorder.mimeType||mime||"audio/webm"; const blob=new Blob(chunks,{type});
+    if(!blob.size || dur<400){ setStat("소리가 거의 녹음되지 않았어요. 다시 녹음해 주세요.","err"); ctlSpeak(); return; }
+    session.pending={blob,type,dur,url:URL.createObjectURL(blob)}; ctlReview();
+  };
+  session.phase="rec"; recorder.start(250);
+  setCtl(`<button class="btn rec" id="stop">⏹ 다 말했어요</button>`);
+  const tick=()=>setStat(`녹음 중… ${((Date.now()-t0)/1000).toFixed(1)}초`); tick(); recTick=setInterval(tick,200);
+  recTimer=setTimeout(()=>{ if(recorder&&recorder.state==="recording") recorder.stop(); }, CONFIG.MAX_REC_MS);
+  $("#stop").addEventListener("click",()=>{ if(recorder&&recorder.state==="recording") recorder.stop(); });
+}
+function clearTimers(){ clearTimeout(recTimer); clearInterval(recTick); recTimer=recTick=null; }
+function stopStream(){ if(curStream){ curStream.getTracks().forEach(t=>t.stop()); curStream=null; } }
+function stopAudio(){ if(curAudio){ try{ curAudio.pause(); }catch(e){} curAudio=null; } }
+function stopAll(){ stopAudio(); clearTimers(); if(recorder&&recorder.state==="recording"){ recorder.onstop=null; try{recorder.stop();}catch(e){} } stopStream(); document.querySelectorAll("video").forEach(v=>{try{v.pause();}catch(e){}}); }
+
+function ctlReview(){
+  session.phase="review";
+  const canSave=!!CONFIG.ENDPOINT;
+  setStat(canSave? "잘했어요! 내 목소리를 들어보고 저장해요" : "저장 서버가 연결되지 않아 저장할 수 없어요", canSave?"":"err");
+  setCtl(`<button class="btn ghost" id="pl">▶ 내 목소리 듣기</button>
+  <div class="row"><button class="btn ghost" id="redo">🔁 다시 녹음</button><button class="btn" id="save" ${canSave?"":"disabled"}>✅ 저장하고 다음</button></div>`);
+  $("#pl").addEventListener("click",()=>{ stopAudio(); const a=new Audio(session.pending.url); curAudio=a; a.addEventListener("ended",()=>{curAudio=null;}); a.play().catch(()=>setStat("재생하지 못했어요","err")); });
+  $("#redo").addEventListener("click",()=>{ stopAudio(); session.pending=null; ctlSpeak(); setStat("한 번 더 말해봐요!"); });
+  $("#save").addEventListener("click", saveCurrent);
+}
+
+/* ===== 저장 (서버가 확인해 준 경우에만 저장 완료) ===== */
+async function post(payload){
+  const ctl=new AbortController(); const to=setTimeout(()=>ctl.abort(),CONFIG.UPLOAD_TIMEOUT_MS);
+  try{
+    const r=await fetch(CONFIG.ENDPOINT,{method:"POST",body:JSON.stringify(payload),signal:ctl.signal});   // 헤더를 붙이지 않아 CORS 사전요청이 없다
+    if(!r.ok) throw new Error("HTTP "+r.status);
+    return await r.json();
+  } finally { clearTimeout(to); }
+}
+function blobToB64(blob){ return new Promise((res,rej)=>{ const fr=new FileReader(); fr.onload=()=>res(String(fr.result).split(",")[1]||""); fr.onerror=()=>rej(fr.error); fr.readAsDataURL(blob); }); }
+function reloginInline(){
+  const keep = session?.childId; const sess = session;
+  setStat("로그인 기간이 끝났어요. 번호와 PIN으로 다시 로그인하면 이 녹음을 바로 저장할 수 있어요.","err");
+  setCtl(`<input id="rph" type="tel" inputmode="numeric" maxlength="13" autocomplete="tel" placeholder="보호자 휴대폰 번호">
+  <input id="rpin" type="password" inputmode="numeric" maxlength="6" autocomplete="current-password" placeholder="PIN 6자리">
+  <div class="row"><button class="btn" id="rgo">로그인하고 저장</button><button class="btn ghost" id="rno">저장 없이 나가기</button></div>`);
+  $("#rno").addEventListener("click",()=>{ if(confirm("저장하지 않으면 이 녹음은 사라져요. 나갈까요?")){ clearAuth(); viewEntry(); } });
+  $("#rgo").addEventListener("click", async ()=>{
+    const ph=phoneDigits($("#rph").value), pin=$("#rpin").value;
+    if(!PHONE_RE.test(ph)||!PIN_RE.test(pin)){ setStat("번호와 PIN 6자리를 확인해 주세요.","err"); return; }
+    setStat("확인하는 중…");
+    try{
+      const r=await post({action:"login",phone:ph,pin});
+      if(!r||!r.ok){ setStat(errText(r&&r.error),"err"); return; }
+      if(keep && !(r.children||[]).some(c=>c.childId===keep && c.status==="active")){ setStat("이 녹음을 한 아이의 계정과 달라요. 그 계정으로만 저장할 수 있어요.","err"); return; }
+      setAuth(r); cur=keep; session=sess; saveCurrent();
+    }catch(e){ setStat("인터넷 연결을 확인하고 다시 눌러 주세요.","err"); }
+  });
+}
+async function saveCurrent(){
+  const {play,pending}=session, sid=play.sid;
+  if(!pending) return; if(!profile||!auth?.token){ reloginInline(); return; }
+  const key=`${session.childId}|${play.id}|${sid}`; const take=(takes[key]||0)+1;
+  setCtl(`<button class="btn" disabled>저장하는 중…</button>`); setStat("저장하는 중이에요. 잠깐만요");
+  try{
+    const b64=await blobToB64(pending.blob);
+    const expect=Math.floor(b64.length*3/4)-(b64.endsWith("==")?2:b64.endsWith("=")?1:0);
+    const r=await post({action:"recording",token:auth.token,childId:session.childId,playId:play.id,sentenceId:sid,text:SENTENCES[sid],utterance:"imitation",
+      take,recordedAt:nowIso(),mime:pending.type,durationMs:pending.dur,audioB64:b64});
+    if(!(r&&r.ok&&r.bytes===expect)) throw new Error((r&&r.error)||"서버 확인 불일치");
+    takes[key]=take; S("bb_takes",takes); session.saved++; session.pending=null;
+    setStat("저장됐어요! 👏","ok"); setTimeout(viewFinish,700);
+  }catch(e){
+    if(e.message==="bad_session"){ reloginInline(); return; }       // 로그인 기간이 끝남: 녹음은 화면에 남겨 두고 이 자리에서 다시 로그인
+    if(["child_inactive","child_not_found","reconsent_required","use_expired"].includes(e.message)){     // 이 아이로는 저장할 수 없는 상태(철회, 삭제, 동의 갱신 필요)
+      session.pending=null; setStat(errText(e.message)+" 이 녹음은 저장되지 않았어요.","err");
+      setCtl(`<button class="btn" id="tp">아이 선택으로 가기</button>`); $("#tp").addEventListener("click",()=>refreshAndPick()); return; }
+    setStat(e.message==="bad_code" ? "초대 코드가 더 이상 사용할 수 없는 상태예요. 안내해 주신 분께 문의해 주세요. (녹음은 이 화면에 남아 있어요)" : "저장하지 못했어요. 인터넷을 확인하고 다시 저장해 주세요. (녹음은 이 화면에 남아 있어요)","err");
+    setCtl(`<button class="btn ghost" id="pl">▶ 내 목소리 듣기</button>
+    <div class="row"><button class="btn" id="retry">다시 저장</button><button class="btn ghost" id="nosave">저장 없이 끝내기</button></div>`);
+    $("#pl").addEventListener("click",()=>{ stopAudio(); const a=new Audio(session.pending.url); curAudio=a; a.play().catch(()=>{}); });
+    $("#retry").addEventListener("click",saveCurrent);
+    $("#nosave").addEventListener("click",()=>{ if(confirm("저장하지 않으면 이 녹음은 사라져요. 끝낼까요?")){ session.failed++; session.pending=null; viewFinish(); } });
+  }
+}
+/* ===== 마무리 ===== */
+function viewFinish(){
+  const {play,saved,failed}=session;
+  app.innerHTML=`<div class="done"><div class="big">🎉</div><h2>${lab(play)} 끝!</h2>
+  <p class="sub">저장된 녹음 ${saved}개${failed?` · 저장하지 못한 녹음 ${failed}개`:""}</p></div>
+  <div id="stat" class="status"></div>
+  <button class="btn" id="again">같은 놀이 또 하기</button><div style="height:10px"></div>
+  <button class="btn ghost" id="home">다른 놀이 고르기</button>`;
+  if(CONFIG.AUDIO_PRAISE){ playRef(CONFIG.AUDIO_PRAISE,(kind)=>{ if(kind==="missing") setStat("칭찬 음성 파일이 아직 없어요."); }); }
+  $("#again").addEventListener("click",()=>viewPlay(play)); $("#home").addEventListener("click",viewHome);
+}
+
+/* ===== 시작: 저장된 토큰은 서버가 확인해 주기 전까지 로그인으로 보지 않는다 ===== */
+async function boot(){
+  store.del("bb_profile");                      // 이전 버전이 남긴 값(번호 포함)을 이 기기에서 지운다
+  if(!CONFIG.ENDPOINT){ viewEntry(); return; }
+  if(!auth || !auth.token){ viewEntry(); return; }
+  app.innerHTML = `<h1>봉봉이와 영어 말하기</h1><p class="sub">확인하는 중이에요…</p>`;
+  try{
+    const r = await post({action:"session_check", token:auth.token});
+    if(r && r.ok){ setProfile(r); cur=null; afterAuth(); return; }
+    toLogin();
+  }catch(e){                                    // 서버에 닿지 못하면 로그인된 것으로 취급하지 않는다
+    app.innerHTML = `<h1>봉봉이와 영어 말하기</h1><p class="sub">서버에 연결하지 못했어요. 인터넷을 확인해 주세요.</p>
+    <button class="btn" id="retry">다시 시도</button><div style="height:10px"></div><button class="btn ghost" id="toEntry">처음 화면으로</button>`;
+    $("#retry").addEventListener("click",boot); $("#toEntry").addEventListener("click",viewEntry);
+  }
+}
+boot();
+</script>
+</body>
+</html>
